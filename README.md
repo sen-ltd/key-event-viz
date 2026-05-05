@@ -84,3 +84,10 @@ npm test
 ## License
 
 MIT
+
+<!-- sen-publish:links -->
+## Links
+
+- 🌐 Demo: https://sen.ltd/portfolio/key-event-viz/
+- 📝 dev.to: https://dev.to/sendotltd/a-live-keyboardevent-inspector-settling-the-eventkey-vs-eventcode-question-for-js-shortcuts-3h5o
+<!-- /sen-publish:links -->

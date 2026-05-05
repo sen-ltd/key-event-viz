@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>key-event-viz — KeyboardEvent inspector</title>
+    <meta name="description" content="Live inspector for KeyboardEvent: see key vs code, modifier state, IME composition, key location, and the resulting Mousetrap-style binding string. Browser-only, ~150 lines of vanilla JS." />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>key-event-viz</h1>
+        <p class="lede">
+          Press any key (or combination) and watch every field of the
+          <code>KeyboardEvent</code> light up. Built to answer the
+          <em>"<code>e.key</code> or <code>e.code</code>?"</em> question
+          most JS shortcut code gets wrong.
+        </p>
+      </header>
+
+      <section class="capture-row">
+        <div class="capture" id="capture" tabindex="0" aria-label="Press keys here">
+          <div class="capture-glyph" id="glyph">⌨</div>
+          <div class="capture-hint">Click and press any key</div>
+        </div>
+
+        <div class="binding-card">
+          <div class="binding-label">Suggested binding</div>
+          <div class="binding-value" id="binding">—</div>
+          <div class="binding-help">
+            Mousetrap / Tinykeys style. Letter keys use
+            <code>code</code> (layout-safe), arrows / Esc use
+            <code>key</code>.
+          </div>
+        </div>
+      </section>
+
+      <section class="fields-row">
+        <table class="fields">
+          <tbody>
+            <tr><th>type</th><td id="f-type">—</td></tr>
+            <tr><th>key</th><td><code id="f-key">—</code></td></tr>
+            <tr><th>code</th><td><code id="f-code">—</code></td></tr>
+            <tr><th>keyCode <span class="dep">deprecated</span></th><td><code id="f-keyCode">—</code></td></tr>
+            <tr><th>which <span class="dep">deprecated</span></th><td><code id="f-which">—</code></td></tr>
+            <tr><th>location</th><td id="f-location">—</td></tr>
+            <tr><th>repeat</th><td id="f-repeat">—</td></tr>
+            <tr><th>isComposing</th><td id="f-composing">—</td></tr>
+          </tbody>
+        </table>
+
+        <div class="modifiers-card">
+          <div class="modifiers-label">getModifierState()</div>
+          <div class="modifiers-grid" id="modifiers"></div>
+        </div>
+      </section>
+
+      <section class="warnings" id="warnings"></section>
+
+      <section class="history">
+        <div class="history-head">
+          <h2>Recent events</h2>
+          <button id="clear-btn" type="button" class="ghost">Clear</button>
+        </div>
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>type</th>
+              <th>key</th>
+              <th>code</th>
+              <th>keyCode</th>
+              <th>modifiers</th>
+              <th>binding</th>
+            </tr>
+          </thead>
+          <tbody id="history-body"></tbody>
+        </table>
+      </section>
+
+      <section class="reading">
+        <h2>Why two fields?</h2>
+        <p>
+          <code>event.key</code> is the <em>character produced</em>:
+          on a US-QWERTY layout the physical S key produces
+          <code>"s"</code>; on Dvorak the same physical key produces
+          <code>"o"</code>.
+          <code>event.code</code> is the <em>physical key</em>:
+          always <code>"KeyS"</code>, regardless of layout.
+        </p>
+        <p>
+          <strong>Rule of thumb:</strong> shortcut bindings should use
+          <code>code</code> so they survive a layout switch. Text input
+          handlers should use <code>key</code> so they reflect what the
+          user actually typed.
+        </p>
+        <p>
+          <code>keyCode</code> and <code>which</code> are
+          <strong>deprecated</strong> but still emitted by every browser.
+          Don't write new code against them.
+        </p>
+      </section>
+
+      <footer>
+        <p>
+          Open source —
+          <a href="https://github.com/sen-ltd/key-event-viz">code on GitHub</a>.
+          Pure event helpers in <code>event.js</code>; 11 tests in
+          <code>tests/event.test.js</code> running under <code>node --test</code>
+          against synthetic event literals.
+        </p>
+      </footer>
+    </main>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "key-event-viz",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Live KeyboardEvent inspector — see key vs code, modifier state, IME composition, and the resulting binding string. Browser-only, vanilla JS.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "serve": "python3 -m http.server 8080"
+  },
+  "license": "MIT"
+}
